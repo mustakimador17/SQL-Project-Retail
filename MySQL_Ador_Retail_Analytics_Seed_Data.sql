@@ -1,10 +1,3 @@
--- =====================================================================
--- Ador Retail Analytics :: deterministic seed data (MySQL 8.0+)
--- Run AFTER MySQL_Ador_Retail_Analytics_Setup.sql. Safe to re-run: it empties
--- ONLY the practice tables of `ador_retail` (TRUNCATE) before inserting.
--- Data is generated with a fixed random seed; every run loads identical rows.
--- 'As-of' date for all analysis: 2025-12-31.
--- =====================================================================
 USE ador_retail;
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE campaign_interactions;
