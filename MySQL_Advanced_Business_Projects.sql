@@ -1,18 +1,6 @@
--- =====================================================================
--- Ador Retail Analytics :: advanced business projects (MySQL 8.0+)
--- Read-only analysis queries. Revenue is always net item revenue of Completed orders
--- (quantity x unit_price x (1 - discount_pct/100)), excluding shipping, unless a
--- project defines otherwise. As-of date for time-based logic: 2025-12-31.
--- Results are DESCRIPTIVE; none of these queries proves causation.
--- =====================================================================
+
 USE ador_retail;
 
--- ====================================================================
--- PROJECT 1: Retail Sales Performance
--- Business problem: Leadership wants to know how sales have trended, which products and categories drive revenue, and how regions compare.
--- Stakeholder: Head of Sales and the Retail Operations Director.
--- Metric definitions: Net revenue = SUM(quantity x unit_price x (1 - discount_pct/100)) for Completed orders, excluding shipping. Order volume = distinct Completed orders. AOV = net revenue / order volume. Returned and Cancelled orders are excluded from revenue by definition (partial returns on Completed orders are NOT deducted; see Project 5).
--- ====================================================================
 -- Query 1.1: Monthly revenue, orders and AOV
 WITH order_revenue AS (
     SELECT o.order_id, DATE_FORMAT(o.order_date, '%Y-%m-01') AS month_start,
