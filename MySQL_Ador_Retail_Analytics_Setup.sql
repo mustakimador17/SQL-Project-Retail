@@ -1,12 +1,3 @@
--- =====================================================================
--- Ador Retail Analytics :: MySQL 8.0+ practice database (setup script)
--- =====================================================================
--- !!! WARNING: DESTRUCTIVE !!!
--- The next two statements DROP and recreate ONLY the dedicated practice
--- database `ador_retail`. Any data inside that database is permanently
--- deleted. No other database on your server is touched.
--- Do NOT rename `ador_retail` to the name of a database you care about.
--- =====================================================================
 DROP DATABASE IF EXISTS ador_retail;
 CREATE DATABASE ador_retail CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE ador_retail;
